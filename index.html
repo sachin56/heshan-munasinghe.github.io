@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heshan Munasinghe — Full-Stack Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12151a;
+    --surface:#1b2028;
+    --surface-2:#20262f;
+    --line:#2a313c;
+    --text:#e8e6de;
+    --text-dim:#9aa2ad;
+    --amber:#e8a33d;
+    --rust:#c1502e;
+    --green:#6fcf97;
+    --mono:'IBM Plex Mono', monospace;
+    --sans:'IBM Plex Sans', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--amber); color:#12151a;}
+  a{color:inherit;}
+  .wrap{max-width:900px; margin:0 auto; padding:0 24px;}
+
+  /* subtle scanline texture */
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+    z-index:1;
+  }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:rgba(18,21,26,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:56px;}
+  .nav-brand{font-family:var(--mono); font-weight:600; font-size:14px; color:var(--amber);}
+  .nav-links{display:flex; gap:28px; list-style:none; font-family:var(--mono); font-size:13px;}
+  .nav-links a{text-decoration:none; color:var(--text-dim); transition:color .15s;}
+  .nav-links a:hover{color:var(--amber);}
+  @media (max-width:640px){ .nav-links{gap:16px; font-size:12px;} }
+
+  /* HERO */
+  header.hero{padding:90px 0 70px;}
+  .term{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:10px 14px;
+    background:var(--surface-2);
+    border-bottom:1px solid var(--line);
+  }
+  .dot{width:10px; height:10px; border-radius:50%;}
+  .dot.r{background:#e0605a;} .dot.y{background:#e0b95a;} .dot.g{background:#5ac26a;}
+  .term-title{margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--text-dim);}
+  .term-body{padding:24px 24px 28px; font-family:var(--mono); font-size:14px;}
+  .term-line{margin-bottom:6px; color:var(--text-dim);}
+  .prompt{color:var(--green);}
+  .term-out{color:var(--text);}
+  .hero-name{
+    margin-top:18px;
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:clamp(32px, 6vw, 52px);
+    letter-spacing:-0.02em;
+    color:var(--text);
+  }
+  .hero-name .cursor{
+    display:inline-block; width:0.5ch; background:var(--amber);
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .hero-role{
+    font-family:var(--mono); font-size:16px; color:var(--amber); margin-top:8px;
+  }
+  .hero-desc{
+    max-width:560px; margin-top:20px; color:var(--text-dim); font-size:16px;
+  }
+  .hero-cta{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; text-decoration:none;
+    padding:11px 20px; border-radius:6px; border:1px solid var(--line);
+    transition:all .15s;
+  }
+  .btn.primary{background:var(--amber); color:#12151a; border-color:var(--amber); font-weight:600;}
+  .btn.primary:hover{background:#f0b458;}
+  .btn.ghost{color:var(--text); }
+  .btn.ghost:hover{border-color:var(--amber); color:var(--amber);}
+
+  /* SECTION HEADERS */
+  .sec{padding:64px 0; border-top:1px solid var(--line);}
+  .sec-label{
+    font-family:var(--mono); font-size:12px; color:var(--amber);
+    text-transform:uppercase; letter-spacing:0.12em; margin-bottom:10px;
+  }
+  .sec-title{font-family:var(--mono); font-weight:600; font-size:26px; margin-bottom:28px;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px;}
+  @media (max-width:700px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{color:var(--text-dim); margin-bottom:14px;}
+  .about-grid strong{color:var(--text); font-weight:600;}
+  .facts{
+    background:var(--surface); border:1px solid var(--line); border-radius:8px;
+    padding:18px 20px; font-family:var(--mono); font-size:13px; height:fit-content;
+  }
+  .facts div{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed var(--line);}
+  .facts div:last-child{border-bottom:none;}
+  .facts span:first-child{color:var(--text-dim);}
+  .facts span:last-child{color:var(--text); text-align:right;}
+
+  /* STACK — process-list style */
+  .ps-table{
+    width:100%; border-collapse:collapse; font-family:var(--mono); font-size:13px;
+    background:var(--surface); border:1px solid var(--line); border-radius:8px; overflow:hidden;
+  }
+  .ps-table thead tr{background:var(--surface-2); color:var(--text-dim); text-transform:uppercase; font-size:11px; letter-spacing:0.06em;}
+  .ps-table th, .ps-table td{padding:10px 16px; text-align:left; border-bottom:1px solid var(--line);}
+  .ps-table tbody tr:last-child td{border-bottom:none;}
+  .ps-table tbody tr:hover{background:rgba(232,163,61,0.05);}
+  .status-dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--green); margin-right:8px;}
+  .pct{color:var(--amber);}
+  @media (max-width:640px){ .ps-table .col-desc{display:none;} }
+
+  /* PROJECTS */
+  .proj{
+    background:var(--surface); border:1px solid var(--line); border-radius:8px;
+    padding:22px 24px; margin-bottom:16px; transition:border-color .15s;
+  }
+  .proj:hover{border-color:var(--amber);}
+  .proj-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;}
+  .proj-name{font-family:var(--mono); font-weight:600; font-size:16px; color:var(--text);}
+  .proj-tag{font-family:var(--mono); font-size:11px; color:var(--green); border:1px solid var(--line); padding:3px 8px; border-radius:20px;}
+  .proj-desc{color:var(--text-dim); margin-top:10px; font-size:14.5px;}
+  .proj-stack{margin-top:12px; font-family:var(--mono); font-size:12px; color:var(--amber);}
+
+  /* CONTACT */
+  .contact-term{
+    background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:28px;
+    font-family:var(--mono); font-size:14px;
+  }
+  .contact-term .line{margin-bottom:10px;}
+  .contact-term a{color:var(--amber); text-decoration:none; border-bottom:1px dashed var(--amber);}
+  .contact-term a:hover{color:#f0b458;}
+
+  footer{
+    border-top:1px solid var(--line); padding:28px 0; text-align:center;
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .hero-name .cursor{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-brand">~/heshan</div>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#stack">stack</a></li>
+      <li><a href="#work">work</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="term">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">heshan@portfolio — zsh</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="prompt">$</span> <span class="term-out">whoami</span></div>
+        <div class="term-line term-out" style="margin-bottom:14px;">full-stack engineer, sri lanka</div>
+        <div class="term-line"><span class="prompt">$</span> <span class="term-out">uptime --experience</span></div>
+        <div class="term-line term-out">4+ years in production · still learning</div>
+      </div>
+    </div>
+
+    <h1 class="hero-name">Heshan Munasinghe<span class="cursor">&nbsp;</span></h1>
+    <div class="hero-role">Laravel/PHP · React · DevOps &amp; Linux server administration</div>
+    <p class="hero-desc">
+      I build full-stack applications end to end — then keep the servers they run on
+      alive. Comfortable moving from a Laravel API to a React frontend to an SELinux
+      policy on a RHEL box in the same afternoon.
+    </p>
+    <div class="hero-cta">
+      <a class="btn primary" href="mailto:heshanf45@gmail.com">Get in touch</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/sachin-heshan/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn ghost" href="https://github.com/sachin56" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-label">01 — about</div>
+    <h2 class="sec-title">A bit of background</h2>
+    <div class="about-grid">
+      <div>
+        <p>
+          I'm a <strong>full-stack software engineer</strong> based in Sri Lanka, currently
+          at <strong>TekGeeks Pvt Ltd</strong>. My work usually spans the whole delivery
+          path: designing the Laravel backend, building the React or React Native
+          frontend, then deploying and hardening it on Linux infrastructure myself.
+        </p>
+        <p>
+          Past roles have taken me through <strong>FedEx Sri Lanka</strong>,
+          <strong> MAGA Engineering</strong>, and <strong>WhizChain</strong> — a mix of
+          enterprise systems, engineering-sector software, and blockchain-adjacent work.
+        </p>
+        <p>
+          I'm currently pursuing an <strong>MSc in IT, specialising in Enterprise
+          Applications Development</strong>, and picking up <strong>Angular</strong> on
+          the side to round out my frontend toolkit.
+        </p>
+      </div>
+      <div class="facts">
+        <div><span>location</span><span>Sri Lanka</span></div>
+        <div><span>role</span><span>Full-Stack Engineer</span></div>
+        <div><span>focus</span><span>Laravel + DevOps</span></div>
+        <div><span>education</span><span>BSc IT (SLIIT)</span></div>
+        <div><span>currently</span><span>MSc — EAD</span></div>
+        <div><span>learning</span><span>Angular</span></div>
+        <div><span>status</span><span style="color:var(--green);">open to collaborate</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="stack">
+  <div class="wrap">
+    <div class="sec-label">02 — stack</div>
+    <h2 class="sec-title">ps aux --stack</h2>
+    <table class="ps-table">
+      <thead>
+        <tr><th>service</th><th>role</th><th class="col-desc">notes</th><th>status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Laravel / PHP</td><td>backend</td>
+          <td class="col-desc">primary API &amp; app layer</td>
+          <td><span class="status-dot"></span>active</td>
+        </tr>
+        <tr>
+          <td>React / React Native</td><td>frontend</td>
+          <td class="col-desc">web &amp; mobile clients</td>
+          <td><span class="status-dot"></span>active</td>
+        </tr>
+        <tr>
+          <td>PostgreSQL / Redis</td><td>data</td>
+          <td class="col-desc">storage &amp; caching</td>
+          <td><span class="status-dot"></span>active</td>
+        </tr>
+        <tr>
+          <td>Docker / Nginx</td><td>runtime</td>
+          <td class="col-desc">containers &amp; reverse proxy</td>
+          <td><span class="status-dot"></span>active</td>
+        </tr>
+        <tr>
+          <td>AWS (EC2/S3/RDS/CF)</td><td>cloud</td>
+          <td class="col-desc">hosting &amp; delivery</td>
+          <td><span class="status-dot"></span>active</td>
+        </tr>
+        <tr>
+          <td>RHEL / Rocky + SELinux</td><td>infra</td>
+          <td class="col-desc">server admin &amp; hardening</td>
+          <td><span class="status-dot"></span>active</td>
+        </tr>
+        <tr>
+          <td>Azure DevOps</td><td>pipeline</td>
+          <td class="col-desc">CI/CD</td>
+          <td><span class="status-dot"></span>active</td>
+        </tr>
+        <tr>
+          <td>Angular</td><td>frontend</td>
+          <td class="col-desc">currently learning</td>
+          <td><span class="pct">loading…</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-label">03 — work</div>
+    <h2 class="sec-title">Selected projects</h2>
+
+    <div class="proj">
+      <div class="proj-head">
+        <span class="proj-name">CIABOC Asset Declaration System</span>
+        <span class="proj-tag">gov / production</span>
+      </div>
+      <p class="proj-desc">
+        A Laravel suite for Sri Lanka's Commission to Investigate Allegations of
+        Bribery or Corruption — asset declarations, case tracking, and a public-facing
+        service, deployed and maintained on RHEL/Rocky Linux infrastructure.
+      </p>
+      <div class="proj-stack">Laravel · PostgreSQL · RHEL/CentOS · SELinux · Nginx</div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <span class="proj-name">EDARSI</span>
+        <span class="proj-tag">freelance</span>
+      </div>
+      <p class="proj-desc">
+        A multilingual (English/Arabic) e-learning platform with LLM-powered search,
+        built on Laravel and served through AWS S3 and CloudFront.
+      </p>
+      <div class="proj-stack">Laravel · LLM Search · AWS S3 · CloudFront</div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <span class="proj-name">SriBuddy</span>
+        <span class="proj-tag">solo build</span>
+      </div>
+      <p class="proj-desc">
+        Sole developer on the entire system, from backend to frontend, built around
+        a REST API architecture.
+      </p>
+      <div class="proj-stack">REST API</div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <span class="proj-name">FedEx Billing — Credit Note System</span>
+        <span class="proj-tag">enterprise</span>
+      </div>
+      <p class="proj-desc">
+        Part of FedEx Sri Lanka's billing systems, handling credit note processing
+        for the billing workflow.
+      </p>
+      <div class="proj-stack">FedEx Sri Lanka</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-label">04 — contact</div>
+    <h2 class="sec-title">Let's talk</h2>
+    <div class="contact-term">
+      <div class="line"><span class="prompt">$</span> cat contact.txt</div>
+      <div class="line">email &nbsp;&nbsp;→ <a href="mailto:heshanf45@gmail.com">heshanf45@gmail.com</a></div>
+      <div class="line">linkedin → <a href="https://www.linkedin.com/in/sachin-heshan/" target="_blank" rel="noopener">/in/sachin-heshan</a></div>
+      <div class="line">github &nbsp;→ <a href="https://github.com/sachin56" target="_blank" rel="noopener">/sachin56</a></div>
+      <div class="line" style="margin-top:14px; color:var(--text-dim);">$ echo "open to new projects and collaborations"</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  built by Heshan Munasinghe · <span style="color:var(--amber);">$</span> exit 0
+</footer>
+
+</body>
+</html>
